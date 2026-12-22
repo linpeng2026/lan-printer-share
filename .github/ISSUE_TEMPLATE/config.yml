@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 常见问题
+    url: https://github.com/linpeng2026/lan-printer-share#常见问题
+    about: 运行前请先查看常见问题，很多问题可以在这里直接解决。
+  - name: 🔒 报告安全漏洞
+    url: https://github.com/linpeng2026/lan-printer-share/security/advisories/new
+    about: 发现安全漏洞请私下报告，不要公开提交 Issue。

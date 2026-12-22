@@ -1,0 +1,93 @@
+name: 🐛 问题反馈
+description: 使用工具时遇到问题、报错或修复无效
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你的反馈！提交前请先搜索已有 Issue，并阅读 [常见问题](https://github.com/linpeng2026/lan-printer-share#常见问题)。
+
+        > **安全漏洞请勿在此公开**，请按照 [SECURITY.md](https://github.com/linpeng2026/lan-printer-share/blob/main/SECURITY.md) 私下报告。
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issues，没有找到相同问题
+          required: true
+        - label: 我已阅读 README 中的常见问题与安全提示
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本
+      description: 界面顶部显示的版本号，或 `python PrinterShareFixer.py --version` 的输出
+      placeholder: "v2.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows 7
+        - 其他（请在补充信息中说明）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: 这台电脑的角色
+      options:
+        - 主机（共享打印机的一端）
+        - 客户端（连接共享打印机的一端）
+        - 两端都试过
+    validations:
+      required: true
+
+  - type: dropdown
+    id: launch
+    attributes:
+      label: 运行方式
+      options:
+        - Releases 下载的 EXE
+        - 从源码运行（python PrinterShareFixer.py）
+        - 自行打包的 EXE
+        - 旧版 BAT 脚本
+    validations:
+      required: true
+
+  - type: input
+    id: fixes
+    attributes:
+      label: 执行的修复项
+      description: 例如「一键修复全部」，或具体勾选的项目
+      placeholder: "一键修复全部 / 配置防火墙规则 + 重启打印后台服务"
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述
+      description: 请说明具体现象、报错代码（如 0x0000011b、0x80004005、709）以及复现步骤
+      placeholder: 点击「修复选中项目」后……，客户端连接时提示……
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 执行日志
+      description: 复制界面右侧「执行日志」区域的内容
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 截图、网络环境（是否加入域、是否同一网段、路由器 / 交换机情况）等

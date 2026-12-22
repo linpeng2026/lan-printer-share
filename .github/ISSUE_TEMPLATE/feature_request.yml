@@ -1,0 +1,57 @@
+name: ✨ 功能建议
+description: 提出新功能、改进体验或文档建议
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你的建议！请尽量说明使用场景与希望解决的问题，而不仅仅是实现方式。
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issues，没有找到相同的建议
+          required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 新的修复项 / 兼容更多系统
+        - 界面与交互体验
+        - 打包、发布或开发体验
+        - 文档改进
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景 / 遇到的问题
+      description: 描述你在什么情况下需要这个功能，当前的做法为什么不方便
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的解决方案
+      description: 你希望工具如何工作？如果有参考工具或命令也可以写在这里
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+      description: 你尝试过哪些其他办法？为什么不够理想？
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 截图、相关链接、系统环境等
