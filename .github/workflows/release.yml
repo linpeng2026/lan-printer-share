@@ -49,6 +49,25 @@ jobs:
           Copy-Item "dist\打印机共享修复工具.exe" $pkg
           Copy-Item README.md, README_EN.md, LICENSE, CHANGELOG.md $pkg
           Compress-Archive -Path "$pkg\*" -DestinationPath "dist\PrinterShareFixer-$tag-win-x64.zip" -Force
+          # Release 附件使用 ASCII 文件名，避免 gh 上传时将中文文件名回退为 default.exe
+          Copy-Item "dist\打印机共享修复工具.exe" "dist\PrinterShareFixer-$tag-win-x64.exe"
+
+      - name: Prepare release notes
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart("v")
+          $lines = Get-Content CHANGELOG.md -Encoding utf8
+          $match = $lines | Select-String -Pattern "^## \[$([regex]::Escape($version))\]" | Select-Object -First 1
+          if (-not $match) { throw "Version $version not found in CHANGELOG.md" }
+          $notes = @()
+          for ($i = $match.LineNumber - 1; $i -lt $lines.Count; $i++) {
+            if ($i -gt $match.LineNumber - 1 -and $lines[$i] -match '^## \[') { break }
+            $notes += $lines[$i]
+          }
+          $notes += ""
+          $notes += "**Full Changelog**: https://github.com/${{ github.repository }}/commits/$tag"
+          $notes | Set-Content -Path release-notes.md -Encoding utf8
 
       - name: Create GitHub Release
         shell: pwsh
@@ -58,7 +77,7 @@ jobs:
           $tag = "${{ github.ref_name }}"
           gh release create $tag `
             "dist\PrinterShareFixer-$tag-win-x64.zip" `
-            "dist\打印机共享修复工具.exe" `
+            "dist\PrinterShareFixer-$tag-win-x64.exe" `
             --title "打印机共享修复工具 $tag" `
-            --generate-notes `
+            --notes-file release-notes.md `
             --verify-tag
