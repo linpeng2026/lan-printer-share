@@ -1,0 +1,4 @@
+# 开发 / 构建 / 测试依赖（运行 GUI 本身只需要 Python 标准库）
+pyinstaller>=6.0
+pytest>=7.4
+ruff>=0.6

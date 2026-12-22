@@ -1,0 +1,34 @@
+# UTF-8
+# PyInstaller Windows 版本信息资源（请与 PrinterShareFixer.__version__ 保持一致）
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(2, 1, 0, 0),
+    prodvers=(2, 1, 0, 0),
+    mask=0x3F,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '080404B0',
+          [
+            StringStruct('CompanyName', 'linpeng2026'),
+            StringStruct('FileDescription', 'Windows 打印机共享修复工具'),
+            StringStruct('FileVersion', '2.1.0.0'),
+            StringStruct('InternalName', 'PrinterShareFixer'),
+            StringStruct('LegalCopyright', 'Copyright (c) 2024 WqlSoft; GUI (c) 2024-2026 linpeng2026'),
+            StringStruct('OriginalFilename', '打印机共享修复工具.exe'),
+            StringStruct('ProductName', '打印机共享修复工具'),
+            StringStruct('ProductVersion', '2.1.0')
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

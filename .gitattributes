@@ -1,0 +1,25 @@
+# 默认使用 LF，检出时按文件类型自动处理
+* text=auto eol=lf
+
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+
+# Windows 批处理必须使用 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 原版 BAT 脚本 (legacy/) 为 GBK 编码以兼容中文 Windows 的 cmd.exe，
+# GitHub 会自动识别并正常显示中文，请勿转码。
+
+# 二进制文件
+*.ico binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.exe binary
+*.zip binary

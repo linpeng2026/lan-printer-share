@@ -1,0 +1,56 @@
+[project]
+name = "printer-share-fixer"
+version = "2.1.0"
+description = "Windows 10/11 局域网打印机共享问题一键修复工具（Python + tkinter GUI）"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "WqlSoft" },
+    { name = "linpeng2026" },
+]
+keywords = ["windows", "printer", "printer-sharing", "smb", "lpd", "tkinter", "troubleshooting"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.0",
+    "pytest>=7.4",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/linpeng2026/lan-printer-share"
+Repository = "https://github.com/linpeng2026/lan-printer-share"
+Issues = "https://github.com/linpeng2026/lan-printer-share/issues"
+Changelog = "https://github.com/linpeng2026/lan-printer-share/blob/main/CHANGELOG.md"
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+extend-exclude = ["legacy", "build", "dist", "redist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP009", "UP045"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

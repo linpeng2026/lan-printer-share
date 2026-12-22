@@ -5,13 +5,17 @@ __pycache__/
 *.so
 *.egg
 *.egg-info/
-dist/
-build/
-*.spec.bak
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # PyInstaller
+build/
+dist/
 *.manifest
-*.spec
+*.spec.bak
 
 # IDE
 .vscode/
@@ -31,9 +35,11 @@ temp/
 *.tmp
 *.log
 
-# RAR/ZIP
+# Archives
 *.rar
 *.zip
+*.7z
 
-# Redist DLLs (not needed for source, users will generate their own)
-redist/
+# Redist DLLs (Microsoft runtime binaries should not be committed)
+redist/*
+!redist/README.md
