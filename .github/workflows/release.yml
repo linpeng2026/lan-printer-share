@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish Release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Verify tag matches __version__
+        shell: pwsh
+        run: |
+          $ver = python -c "import PrinterShareFixer as m; print(m.__version__)"
+          $tag = "${{ github.ref_name }}"
+          if ($tag -ne "v$ver") { throw "Tag $tag does not match __version__ v$ver" }
+          Write-Host "Tag $tag matches __version__ v$ver."
+
+      - name: Install dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build with PyInstaller
+        run: python -m PyInstaller PrinterShareFixer.spec --clean --noconfirm
+
+      - name: Package release assets
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $pkg = "dist\package"
+          New-Item -ItemType Directory -Force -Path $pkg | Out-Null
+          Copy-Item "dist\打印机共享修复工具.exe" $pkg
+          Copy-Item README.md, README_EN.md, LICENSE, CHANGELOG.md $pkg
+          Compress-Archive -Path "$pkg\*" -DestinationPath "dist\PrinterShareFixer-$tag-win-x64.zip" -Force
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release create $tag `
+            "dist\PrinterShareFixer-$tag-win-x64.zip" `
+            "dist\打印机共享修复工具.exe" `
+            --title "打印机共享修复工具 $tag" `
+            --generate-notes `
+            --verify-tag
