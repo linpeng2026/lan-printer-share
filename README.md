@@ -69,7 +69,7 @@
 
 ### 方式一：下载 EXE（推荐）
 
-1. 前往 [Releases](https://github.com/linpeng2026/lan-printer-share/releases/latest) 下载最新版压缩包（`PrinterShareFixer-v*-win-x64.zip`）。
+1. 前往 [Releases](https://github.com/linpeng2026/lan-printer-share/releases/latest) 下载最新版压缩包（`PrinterShareFixer-v*-win-x64.zip`），或直接下载 `PrinterShareFixer-v*-win-x64.exe`。
 2. 解压后双击 `打印机共享修复工具.exe`，在 UAC 弹窗中选择「是」。
 3. 勾选需要修复的项目，点击「一键修复全部」或「修复选中项目」，根据提示确认。
 4. 完成后**重启电脑**，再测试打印机共享。
